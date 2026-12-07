@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>在线考试（演示） · 网页习题搜答案</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #f1f4f9; color: #1f2937;
+    font: 14px/1.6 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  }
+  .topbar {
+    height: 56px; background: #1e40af; color: #fff; display: flex; align-items: center;
+    padding: 0 22px; gap: 12px; font-weight: 600;
+  }
+  .topbar .logo { width: 26px; height: 26px; border-radius: 6px; background: #fbbf24; }
+  .topbar .spacer { flex: 1; }
+  .topbar .user { font-weight: 400; font-size: 13px; opacity: .9; }
+  .layout { max-width: 900px; margin: 22px auto; padding: 0 16px 80px; }
+  .notice {
+    background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af;
+    border-radius: 10px; padding: 10px 14px; font-size: 13px; margin-bottom: 16px;
+  }
+  .paper { background: #fff; border-radius: 14px; box-shadow: 0 8px 30px rgba(15,23,42,.07); overflow: hidden; }
+  .paper-head {
+    padding: 18px 24px; border-bottom: 1px solid #eef0f4; display: flex;
+    align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .paper-head h1 { font-size: 17px; margin: 0; color: #111827; }
+  .paper-head .meta { font-size: 12px; color: #6b7280; }
+  .q { padding: 20px 24px; border-bottom: 1px solid #eef0f4; }
+  .q:last-of-type { border-bottom: 0; }
+  .q-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .q-type { background: #eef2ff; color: #3730a3; border-radius: 5px; padding: 1px 8px; font-size: 12px; font-weight: 600; }
+  .q-score { color: #9ca3af; font-size: 12px; }
+  .q-title { font-size: 15px; color: #111827; line-height: 1.7; }
+  .q-title .q-no { color: #6b7280; margin-right: 4px; }
+  .q-opts { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .q-opts label {
+    display: flex; align-items: flex-start; gap: 8px; padding: 9px 12px;
+    border: 1px solid #e5e7eb; border-radius: 9px; cursor: pointer; transition: .12s;
+  }
+  .q-opts label:hover { border-color: #93c5fd; background: #f8fbff; }
+  .q-opts input { margin-top: 3px; accent-color: #2563eb; }
+  .opt-label { color: #6b7280; }
+  .opt-text { color: #374151; }
+  .paper-foot { padding: 16px 24px; display: flex; gap: 10px; justify-content: flex-end; background: #fafbfc; }
+  .paper-foot button {
+    border: 1px solid #d1d5db; background: #fff; border-radius: 8px; padding: 8px 16px;
+    font: inherit; cursor: pointer;
+  }
+  .paper-foot button.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+  .foot-note { text-align: center; color: #9ca3af; font-size: 12px; margin-top: 18px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo"></div>
+  <div>国家工作人员学法考试系统</div>
+  <div class="spacer"></div>
+  <div class="user">张三 · 在线考试</div>
+</div>
+
+<div class="layout">
+  <div class="notice">
+    这是本地演示页，用来测试脚本的“自动识题 + 联网搜答案”。
+    右下角点「搜答案」，或在页面任意处按 <b>Alt+Q</b>。
+  </div>
+
+  <div class="paper">
+    <div class="paper-head">
+      <h1>2026 年度国家工作人员学法用法考试（演示卷）</h1>
+      <div class="meta">共 3 题 · 限时 60 分钟</div>
+    </div>
+
+    <div class="q">
+      <div class="q-top"><span class="q-type">单选题</span><span class="q-score">2 分</span></div>
+      <div class="q-title"><span class="q-no">1.</span>中华人民共和国的一切权力属于（ ）。</div>
+      <div class="q-opts">
+        <label><input type="radio" name="q1" value="A"><span class="opt-label">A.</span><span class="opt-text">中国共产党</span></label>
+        <label><input type="radio" name="q1" value="B"><span class="opt-label">B.</span><span class="opt-text">国家</span></label>
+        <label><input type="radio" name="q1" value="C"><span class="opt-label">C.</span><span class="opt-text">各级政府</span></label>
+        <label><input type="radio" name="q1" value="D"><span class="opt-label">D.</span><span class="opt-text">人民</span></label>
+      </div>
+    </div>
+
+    <div class="q">
+      <div class="q-top"><span class="q-type">多选题</span><span class="q-score">3 分</span></div>
+      <div class="q-title"><span class="q-no">2.</span>国家工作人员学法用法应当坚持（ ）相结合。</div>
+      <div class="q-opts">
+        <label><input type="checkbox" name="q2" value="A"><span class="opt-label">A.</span><span class="opt-text">政治教育与理论学习</span></label>
+        <label><input type="checkbox" name="q2" value="B"><span class="opt-label">B.</span><span class="opt-text">经常教育与集中教育</span></label>
+        <label><input type="checkbox" name="q2" value="C"><span class="opt-label">C.</span><span class="opt-text">普及教育与重点教育</span></label>
+        <label><input type="checkbox" name="q2" value="D"><span class="opt-label">D.</span><span class="opt-text">理论教育与行为教育</span></label>
+      </div>
+    </div>
+
+    <div class="q">
+      <div class="q-top"><span class="q-type">判断题</span><span class="q-score">2 分</span></div>
+      <div class="q-title"><span class="q-no">3.</span>国家的一切权力属于人民。</div>
+      <div class="q-opts">
+        <label><input type="radio" name="q3" value="A"><span class="opt-label">A.</span><span class="opt-text">正确</span></label>
+        <label><input type="radio" name="q3" value="B"><span class="opt-label">B.</span><span class="opt-text">错误</span></label>
+      </div>
+    </div>
+
+    <div class="paper-foot">
+      <button>上一题</button>
+      <button>下一题</button>
+      <button class="primary">交卷</button>
+    </div>
+  </div>
+
+  <div class="foot-note">演示数据，仅用于本地测试</div>
+</div>
+
+<script>
+  // ?dev=1 时自动加载用户脚本（模拟 Tampermonkey 环境），便于无头浏览器自测
+  if (new URLSearchParams(location.search).has('dev')) {
+    window.GM_getValue = function (key, fallback) {
+      const value = localStorage.getItem(key);
+      return value === null ? fallback : value;
+    };
+    window.GM_setValue = function (key, value) { localStorage.setItem(key, String(value)); };
+    window.GM_addStyle = function (css) {
+      const style = document.createElement('style');
+      style.textContent = css;
+      document.head.appendChild(style);
+      return style;
+    };
+    window.GM_xmlhttpRequest = function (options) {      fetch(options.url, {
+        method: options.method || 'GET',
+        headers: options.headers || {},
+        body: options.data
+      })
+        .then(async (response) => {
+          const text = await response.text();
+          if (options.onload) options.onload({ status: response.status, responseText: text });
+        })
+        .catch((error) => { if (options.onerror) options.onerror(error); });
+    };
+    localStorage.setItem('qh_server', location.origin);
+    const script = document.createElement('script');
+    script.src = 'quiz_helper.user.js';
+    script.onload = function () {
+      setTimeout(function () {
+        if (window.__QH) {
+          window.__QH.open();
+          setTimeout(function () {
+            const fillButton = document.querySelector('.qh-card [data-act="fill"]');
+            if (fillButton) fillButton.click();
+            setTimeout(function () {
+              const debug = document.createElement('pre');
+              debug.id = 'qh-debug';
+              debug.style.display = 'none';
+              const checked = Array.from(document.querySelectorAll('input:checked'))
+                .map(function (input) { return input.name + '=' + input.value; })
+                .join(',');
+              debug.textContent = JSON.stringify({
+                questions: window.__QH.state.questions.map(function (q) {
+                  return { type: q.type, stem: q.stem, options: q.options, status: q.status, answer: q.result && q.result.answer };
+                }),
+                checked: checked
+              });
+              document.body.appendChild(debug);
+            }, 2500);
+          }, 15000);
+        }
+      }, 500);
+    };
+    document.body.appendChild(script);
+  }
+</script>
+</body>
+</html>

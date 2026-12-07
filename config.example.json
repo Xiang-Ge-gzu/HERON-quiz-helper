@@ -1,0 +1,16 @@
+{
+  "host": "127.0.0.1",
+  "port": 8765,
+  "engines": ["baidu", "sogou", "360", "bing"],
+  "llm": {
+    "enabled": true,
+    "provider": "auto",
+    "base_url": "https://api.deepseek.com/v1",
+    "model": "deepseek-chat",
+    "account_model": "deepseek-flash",
+    "api_key": "",
+    "timeout": 40,
+    "mode": "fallback",
+    "min_confidence": 0.7
+  }
+}

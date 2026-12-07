@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>脚本自检 · 网页习题搜答案</title>
+<style>
+  :root{color-scheme:light}
+  *{box-sizing:border-box}
+  body{margin:0;background:#f4f6fa;color:#1f2937;font:14px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  .wrap{max-width:780px;margin:0 auto;padding:28px 18px 60px}
+  h1{font-size:20px;margin:0 0 6px}
+  .sub{color:#6b7280;font-size:13px;margin-bottom:18px}
+  .card{background:#fff;border:1px solid #e4e8f0;border-radius:12px;padding:16px 18px;margin-bottom:14px}
+  #status{font-size:16px;font-weight:700;padding:14px 16px;border-radius:10px;background:#f3f4f6;color:#374151}
+  #status.ok{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
+  #status.bad{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+  #status.warn{background:#fffbeb;color:#92400e;border:1px solid #fde68a}
+  #status small{display:block;font-weight:400;font-size:12.5px;margin-top:6px;opacity:.9}
+  ol{padding-left:22px;margin:8px 0}
+  li{margin:6px 0}
+  code{background:#f3f4f6;border-radius:4px;padding:1px 5px;font-size:12.5px}
+  pre{background:#0f172a;color:#e2e8f0;padding:10px 12px;border-radius:8px;overflow:auto;font-size:12px;line-height:1.6} 
+  pre code{background:transparent;color:inherit;padding:0}
+  a{color:#2563eb}
+  .btn{display:inline-block;padding:8px 14px;border-radius:8px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;margin-right:8px}
+  .btn.ghost{background:#eef2fa;color:#33415c}
+  .note{color:#6b7280;font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>脚本自检</h1>
+  <div class="sub">检查 Tampermonkey 有没有把「网页习题搜答案」注入到页面里。</div>
+
+  <div class="card">
+    <div id="status">正在检测脚本…</div>
+  </div>
+
+  <div class="card">
+    <b>如果显示“没有检测到脚本”，按顺序检查：</b>    <ol>
+      <li><b>打开「开发者模式」或「允许用户脚本」</b>：地址栏输入 <code>edge://extensions</code>，把页面上的 <b>开发者模式</b> 开关打开；
+        或者点 Tampermonkey 的「详细信息」，打开 <b>允许用户脚本 / Allow User Scripts</b>。
+        新版 Edge（138+）不加这一步，脚本会显示“此脚本还未被执行”。</li>
+      <li>先确认装了 <b>Tampermonkey（篡改猴）</b>，没有的话去
+        <a href="https://microsoftedge.microsoft.com/addons/detail/tampermonkey/iikmkjmpaadaobahmlepeloendndfphd" target="_blank" rel="noreferrer">Edge 加载项安装</a>。</li>
+      <li>在 <code>edge://extensions</code> 里点 Tampermonkey 的「详细信息」，把 <b>站点访问权限</b> 设为「在所有网站上」。</li>
+      <li>点浏览器工具栏的 Tampermonkey 图标 →「管理面板」，确认列表里有 <b>网页习题搜答案</b>，并且开关是启用的。</li>
+      <li>点下面的按钮安装脚本（已安装可重新安装一次）：</li>
+    </ol>
+    <p>
+      <a class="btn" href="/quiz_helper.user.js">安装 / 重新安装脚本</a>
+      <a class="btn ghost" href="/demo">打开演示页</a>
+    </p>
+    <p class="note">点「安装 / 重新安装脚本」后，Tampermonkey 会弹出安装页，点「安装」即可；如果只是显示一堆代码，说明 Tampermonkey 还没装好。装完刷新本页。</p>
+  </div>
+
+  <div class="card">
+    <b>先做最小测试（推荐）：</b>
+    <ol>
+      <li><a href="/probe.user.js">安装测试脚本</a>（Tampermonkey 会弹出安装页，点「安装」）；</li>
+      <li>回到本页刷新。如果左上角出现绿色「✅ 测试脚本已运行」，说明 Tampermonkey 本身正常，问题只在「搜答案」脚本的开关或匹配规则。</li>
+      <li>测试完可以在 Tampermonkey 面板里把「测试-脚本是否运行」删掉。</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <b>不想折腾 Tampermonkey？</b>
+    用「备用注入」：打开 <a href="/bookmarklet">备用注入页</a>，把一个蓝色按钮拖到书签栏，考试页点一下就能加载脚本。
+  </div>
+
+  <div class="card">
+    <b>临时手动注入（Tampermonkey 装不上时）：</b>
+    <p>在考试页按 <code>F12</code> 打开控制台，切到 <b>Console</b>，把下面这行粘贴进去后回车：</p>
+    <pre><code>var s=document.createElement('script');s.src='http://127.0.0.1:8765/quiz_helper.user.js?'+Date.now();document.documentElement.appendChild(s);</code></pre>
+    <p class="note">只在当前标签页生效，刷新后要重新注入；考试页是 http 时可用。如果提示“不要粘贴代码”，在控制台输入 <code>allow pasting</code> 回车后再粘贴。</p>
+  </div>
+
+  <div class="card">
+    <b>如果这里显示“检测到脚本”，但考试页没有按钮：</b>
+    <ol>
+      <li>考试页可能在一个 iframe 里：在考试页按 <code>F12</code>，看 Console 里有没有 <code>[网页习题搜答案] 已注入</code> 这行日志。</li>
+      <li>把考试页的完整网址、以及 F12 Console 里的红色报错文字发给我。</li>
+      <li>临时办法：在考试页按 <code>Alt+Q</code>，看能不能打开面板。</li>
+    </ol>
+  </div>
+</div>
+<script>
+  function probeState() {
+    var fab = document.getElementById('qh-fab');
+    var marker = document.documentElement.getAttribute('data-qh-loaded');
+    var probe =
+      !!document.getElementById('qh-probe-box') ||
+      document.documentElement.getAttribute('data-qh-probe');
+    return { fab: !!fab, marker: !!marker, probe: !!probe };
+  }
+  function render(state) {
+    var status = document.getElementById('status');
+    if (!status) return;
+    if (state.fab) {
+      status.className = 'ok';
+      status.innerHTML = '✅ 检测到脚本，Tampermonkey 正常工作。'
+        + '<small>右下角应该能看到蓝色「搜答案」按钮；没有的话刷新页面或按 Alt+Q。</small>';
+    } else if (state.marker) {
+      status.className = 'warn';
+      status.innerHTML = '⚠️ 搜答案脚本已经注入，但没有创建按钮。'
+        + '<small>通常是脚本初始化时报错了。请按 F12 → Console，把红色报错文字发给我。</small>';
+    } else if (state.probe) {
+      status.className = 'warn';
+      status.innerHTML = '⚠️ Tampermonkey 正常（测试脚本运行了），但「搜答案」脚本没有运行。'
+        + '<small>请到 Tampermonkey 管理面板，确认「网页习题搜答案」的开关是开的；再点它的「编辑」看看 @match 是不是 *://*/*。</small>';
+    } else {
+      status.className = 'bad';
+      status.innerHTML = '❌ 没有检测到脚本。'
+        + '<small>说明 Tampermonkey 没有把脚本注入这个页面，请按下面的步骤检查；也可以用「备用注入」。</small>';
+    }
+  }
+  setTimeout(function () { render(probeState()); }, 1200);
+  setTimeout(function () { render(probeState()); }, 3500);
+</script>
+</body>
+</html>

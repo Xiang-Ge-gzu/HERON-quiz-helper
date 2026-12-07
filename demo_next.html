@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>单题考试（自动下一题演示） · 网页习题搜答案</title>
+<style>
+  :root{color-scheme:light}
+  *{box-sizing:border-box}
+  body{margin:0;background:#f1f4f9;color:#1f2937;font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  .topbar{height:56px;background:#1e40af;color:#fff;display:flex;align-items:center;padding:0 22px;gap:12px;font-weight:600}
+  .topbar .logo{width:26px;height:26px;border-radius:6px;background:#fbbf24}
+  .layout{max-width:760px;margin:24px auto;padding:0 16px 80px}
+  .paper{background:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(15,23,42,.07);padding:24px}
+  .q-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .q-type{background:#eef2ff;color:#3730a3;border-radius:5px;padding:1px 8px;font-size:12px;font-weight:600}
+  .q-idx{color:#9ca3af;font-size:12px}
+  .q-title{font-size:16px;line-height:1.8;color:#111827}
+  .q-opts{margin-top:14px;display:flex;flex-direction:column;gap:9px}
+  .q-opts label{display:flex;gap:9px;align-items:flex-start;border:1px solid #e5e7eb;border-radius:9px;padding:10px 12px;cursor:pointer}
+  .q-opts label:hover{border-color:#93c5fd;background:#f8fbff}
+  .q-opts input{margin-top:3px;accent-color:#2563eb}
+  .foot{margin-top:20px;display:flex;justify-content:flex-end;gap:10px}
+  .foot button{border:0;border-radius:8px;padding:10px 20px;font:inherit;font-weight:600;background:#2563eb;color:#fff;cursor:pointer}
+  .foot button:disabled{background:#cbd5e1;cursor:not-allowed}
+  .hint{margin:0 0 16px;padding:10px 14px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;color:#1e40af;font-size:13px}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="logo"></div><div>国家工作人员学法考试系统 · 单题模式</div></div>
+<div class="layout">
+  <div class="hint">这是「一页一题」演示页，用来测试自动填入 + 自动点击“下一题”。带 <code>?dev=1</code> 会自动加载脚本。</div>
+  <div class="paper">
+    <div class="q-top"><span class="q-type" id="qtype">单选题</span><span class="q-idx" id="qidx">1 / 3</span></div>
+    <div class="q-title" id="stem"></div>
+    <div class="q-opts" id="opts"></div>
+    <div class="foot"><button id="next">下一题</button></div>
+  </div>
+</div>
+<pre id="qh-debug" style="display:none"></pre>
+
+<script>
+  var QUESTIONS = [
+    {
+      type: '单选题',
+      stem: '中华人民共和国的一切权力属于（ ）。',
+      options: [['A', '中国共产党'], ['B', '国家'], ['C', '各级政府'], ['D', '人民']],
+      kind: 'radio'
+    },
+    {
+      type: '判断题',
+      stem: '国家的一切权力属于人民。',
+      options: [['A', '正确'], ['B', '错误']],
+      kind: 'radio'
+    },
+    {
+      type: '多选题',
+      stem: '国家工作人员学法用法应当坚持（ ）相结合。',
+      options: [
+        ['A', '政治教育与理论学习'],
+        ['B', '经常教育与集中教育'],
+        ['C', '普及教育与重点教育'],
+        ['D', '理论教育与行为教育']
+      ],
+      kind: 'checkbox'
+    }
+  ];
+  var index = 0;
+  var nextClicks = 0;
+
+  function render() {
+    var q = QUESTIONS[index];
+    document.getElementById('qtype').textContent = q.type;
+    document.getElementById('qidx').textContent = (index + 1) + ' / ' + QUESTIONS.length;
+    document.getElementById('stem').textContent = (index + 1) + '. ' + q.stem;
+    var opts = document.getElementById('opts');
+    opts.innerHTML = '';
+    q.options.forEach(function (pair) {
+      var label = document.createElement('label');
+      var input = document.createElement('input');
+      input.type = q.kind;
+      input.name = 'q' + index;
+      input.value = pair[0];
+      var spanA = document.createElement('span');
+      spanA.textContent = pair[0] + '.';
+      spanA.style.color = '#6b7280';
+      var spanB = document.createElement('span');
+      spanB.textContent = pair[1];
+      label.appendChild(input);
+      label.appendChild(spanA);
+      label.appendChild(spanB);
+      opts.appendChild(label);
+    });
+    document.getElementById('next').disabled = index >= QUESTIONS.length - 1;
+    writeDebug();
+  }
+
+  function writeDebug() {
+    var checked = Array.prototype.map
+      .call(document.querySelectorAll('.q-opts input:checked'), function (i) { return i.name + '=' + i.value; })
+      .join(',');
+    var panel = null;
+    try {
+      panel = window.__QH
+        ? window.__QH.state.questions.map(function (q) {
+            return { type: q.type, stem: q.stem.slice(0, 14), status: q.status };
+          })
+        : null;
+    } catch (e) { panel = 'err'; }
+    document.getElementById('qh-debug').textContent = JSON.stringify({
+      index: index,
+      nextClicks: nextClicks,
+      checked: checked,
+      panel: panel
+    });
+  }
+  setInterval(writeDebug, 500);
+
+  document.getElementById('next').addEventListener('click', function () {
+    if (index >= QUESTIONS.length - 1) return;
+    index += 1;
+    nextClicks += 1;
+    render();
+  });
+
+  render();
+
+  if (new URLSearchParams(location.search).has('dev')) {
+    window.GM_getValue = function (key, fallback) {
+      var value = localStorage.getItem(key);
+      return value === null ? fallback : value;
+    };
+    window.GM_setValue = function (key, value) { localStorage.setItem(key, String(value)); };
+    window.GM_addStyle = function (css) {
+      var style = document.createElement('style');
+      style.textContent = css;
+      document.head.appendChild(style);
+      return style;
+    };
+    window.GM_xmlhttpRequest = function (options) {
+      fetch(options.url, { method: options.method || 'GET', headers: options.headers || {}, body: options.data })
+        .then(function (response) {
+          return response.text().then(function (text) {
+            if (options.onload) options.onload({ status: response.status, responseText: text });
+          });
+        })
+        .catch(function (error) { if (options.onerror) options.onerror(error); });
+    };
+    localStorage.setItem('qh_server', location.origin);
+    localStorage.setItem('qh_auto_search', 'true');
+    localStorage.setItem('qh_auto_fill', 'true');
+    localStorage.setItem('qh_auto_next', 'true');
+    var script = document.createElement('script');
+    script.src = 'quiz_helper.user.js';
+    script.onload = function () {
+      setTimeout(function () { if (window.__QH) window.__QH.open(); }, 600);
+    };
+    document.body.appendChild(script);
+  }
+</script>
+</body>
+</html>
